@@ -1,0 +1,34 @@
+# Azure OpenAI Embeddings Configuration
+#
+# Copy this file to: ~/.config/io.datasette.llm/azure-embeddings-models.yaml
+# Then edit with your Azure OpenAI details.
+#
+# Notes:
+# - model_id: How you'll reference the model in llm commands
+# - model_name: Must match your Azure OpenAI deployment name exactly
+# - api_base: Your Azure endpoint URL (format: https://RESOURCE.cognitiveservices.azure.com/openai/v1/)
+# - api_key_name: Name used in "llm keys set <name>" (default: azure)
+# - dimensions: Optional, only for text-embedding-3-* models (reduces vector size)
+# - aliases: Optional list of shorthand names
+
+- model_id: azure/text-embedding-3-small
+  model_name: text-embedding-3-small
+  api_base: https://YOUR_RESOURCE.cognitiveservices.azure.com/openai/v1/
+  api_key_name: azure
+  aliases:
+    - azure-3-small
+
+- model_id: azure/text-embedding-3-large
+  model_name: text-embedding-3-large
+  api_base: https://YOUR_RESOURCE.cognitiveservices.azure.com/openai/v1/
+  api_key_name: azure
+  aliases:
+    - azure-3-large
+
+- model_id: azure/text-embedding-3-small-512
+  model_name: text-embedding-3-small
+  api_base: https://YOUR_RESOURCE.cognitiveservices.azure.com/openai/v1/
+  api_key_name: azure
+  dimensions: 512
+  aliases:
+    - azure-3-small-512
